@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AirCity Ops | Airport Code Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-shape bg-shape-1"></div>
+  <div class="bg-shape bg-shape-2"></div>
+  <div class="noise"></div>
+
+  <main class="container">
+    <header class="hero reveal">
+      <h1 class="brand-title">AirCity</h1>
+      <div class="flight-scene" aria-hidden="true">
+        <div class="orbit-ring"></div>
+        <div class="city-pill city-a">MIA</div>
+        <div class="city-pill city-b">JFK</div>
+        <div class="plane">✈</div>
+      </div>
+    </header>
+
+    <section class="panel reveal delay-1">
+      <h2>1) Buscar ciudad y códigos de aeropuerto</h2>
+      <div class="search-grid">
+        <label class="field autocomplete-wrap">
+          <span>Ciudad (USA)</span>
+          <input id="cityInput" type="text" placeholder="Ej: New York, Miami, Chicago..." autocomplete="off" />
+          <div id="citySuggestions" class="suggestions" role="listbox" aria-label="Sugerencias de ciudad"></div>
+        </label>
+        <button id="searchBtn" class="btn-primary">Buscar códigos</button>
+      </div>
+      <div id="searchMeta" class="search-meta"></div>
+      <div id="airportResults" class="airport-results"></div>
+    </section>
+
+    <section class="panel reveal delay-2">
+      <h2>2) Formulario operativo del servicio</h2>
+      <form id="serviceForm" class="form-grid">
+        <label class="field">
+          <span>Aerolínea</span>
+          <input name="airline" type="text" placeholder="Ej: American Airlines" />
+        </label>
+        <label class="field">
+          <span>Cliente / Cuenta</span>
+          <input name="client" type="text" placeholder="Ej: Crew Transfers AA" />
+        </label>
+        <label class="field">
+          <span>Fecha</span>
+          <input name="date" type="date" />
+        </label>
+        <label class="field">
+          <span>Hora pickup</span>
+          <input name="time" type="time" />
+        </label>
+        <label class="field">
+          <span>Ciudad</span>
+          <input id="formCity" name="city" type="text" placeholder="Ej: Dallas" />
+        </label>
+        <label class="field">
+          <span>Código aeropuerto (IATA)</span>
+          <input id="airportCode" name="airportCode" type="text" placeholder="Ej: DFW" maxlength="4" />
+        </label>
+        <label class="field">
+          <span>Vuelo</span>
+          <input name="flight" type="text" placeholder="Ej: AA1054" />
+        </label>
+        <label class="field">
+          <span>Pasajeros</span>
+          <input name="passengers" type="number" min="1" placeholder="Ej: 4" />
+        </label>
+        <label class="field">
+          <span>Origen</span>
+          <input name="origin" type="text" placeholder="Ej: DFW Terminal C" />
+        </label>
+        <label class="field">
+          <span>Destino (hotel)</span>
+          <input name="destination" type="text" placeholder="Ej: Hilton Arlington" />
+        </label>
+        <label class="field field-full">
+          <span>Notas</span>
+          <textarea name="notes" rows="3" placeholder="Ej: Crew con 6 maletas, pickup puerta 2"></textarea>
+        </label>
+        <div class="actions field-full">
+          <button type="button" id="previewBtn" class="btn-primary">Generar vista operativa</button>
+          <button type="button" id="copyBtn" class="btn-secondary">Copiar formato</button>
+          <button type="reset" class="btn-ghost">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel preview-panel reveal delay-3">
+      <h2>3) Vista final para plataforma / correo</h2>
+      <pre id="previewOutput" class="preview-output">Completa el formulario y presiona "Generar vista operativa".</pre>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
